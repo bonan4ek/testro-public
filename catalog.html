@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог силового оборудования TESTRO">
+    <title>Каталог — TESTRO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/icons/logo.svg" alt="TESTRO">
+        </a>
+
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html" class="active" aria-current="page">Каталог</a>
+            <a href="order.html">Доставка</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+
+        <a href="order.html" class="cart">
+            <img src="images/icons/cart.svg" alt="">
+            Корзина
+        </a>
+        <a class="account-link" href="profile.html" aria-label="Личный кабинет">
+            <img src="images/icons/user.svg" alt="">
+            <span>Кабинет</span>
+        </a>
+    </header>
+
+    <main>
+
+        <!-- Заголовок страницы -->
+        <section class="page-heading">
+
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a>
+                <span>/</span>
+                <span>Каталог</span>
+            </div>
+
+            <p class="section-label">TESTRO — STRENGTH EQUIPMENT</p>
+
+            <h1>КАТАЛОГ ОБОРУДОВАНИЯ</h1>
+
+            <p class="page-description">
+                Профессиональное силовое оборудование для домашних
+                и коммерческих спортивных залов.
+            </p>
+
+        </section>
+
+        <!-- Каталог -->
+        <section class="catalog">
+    <h2 class="visually-hidden">Список товаров</h2>
+
+            <!-- Панель поиска и фильтрации -->
+            <div class="catalog-controls">
+
+                <div class="search-box">
+                    <img src="images/icons/search.svg" alt="">
+
+                    <input type="search"
+                           id="search"
+                           aria-label="Поиск товаров"
+                           placeholder="Поиск оборудования...">
+                </div>
+
+                <div class="filter-box">
+
+                    <label for="category">Категория</label>
+
+                    <select id="category">
+                        <option value="all">Все категории</option>
+                        <option value="weights">Свободные веса</option>
+                        <option value="barbells">Штанги</option>
+                        <option value="racks">Силовые стойки</option>
+                        <option value="benches">Скамьи</option>
+                        <option value="machines">Тренажёры</option>
+                        <option value="accessories">Аксессуары</option>
+                    </select>
+
+                </div>
+
+                <div class="filter-box">
+
+                    <label for="sort">Сортировка</label>
+
+                    <select id="sort">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-asc">Сначала дешевле</option>
+                        <option value="price-desc">Сначала дороже</option>
+                        <option value="name">По названию</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="currency-panel"><label for="currency">Валюта цен: </label><select id="currency"><option value="RUB">RUB</option><option value="USD">USD</option><option value="EUR">EUR</option></select> <span id="currency-status" role="status"></span> <button type="button" id="currency-retry">Обновить курс</button></div>
+            <p class="currency-note">Цены в USD и EUR справочные. Карточка товара и заказ используют рубли.</p>
+            <div class="catalog-summary" aria-live="polite">
+                <p>Найдено товаров: <strong id="product-count">0</strong></p>
+            </div>
+
+            <!-- Карточки товаров -->
+            <p id="no-products" hidden role="status">Товары не найдены</p>
+            <p id="products-status" class="form-status" role="status">Загрузка товаров…</p>
+            <div class="product-grid"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <img src="images/icons/logo.svg" alt="TESTRO">
+                </a>
+
+                <p>
+                    Оборудование для тех,<br>
+                    кто стремится к большему.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Навигация</h3>
+
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="order.html">Доставка и заказ</a>
+                <a href="contacts.html">Контакты</a>
+
+            </div>
+
+            <div class="footer-contacts">
+
+                <h3>Контакты</h3>
+
+                <p>
+                    <img src="images/icons/phone.svg" alt="">
+                    Телефон (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/email.svg" alt="">
+                    info@example.com (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/location.svg" alt="">
+                    Санкт-Петербург
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 TESTRO. Все права защищены.</p>
+        </div>
+
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/catalog.js"></script>
+</body>
+</html>

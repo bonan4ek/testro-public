@@ -1,0 +1,24 @@
+# В контекст включаются только файлы, нужные приложению.
+*
+!requirements.txt
+!Dockerfile
+!index.html
+!catalog.html
+!product.html
+!order.html
+!contacts.html
+!register.html
+!login.html
+!profile.html
+!server/
+server/**
+!server/*.py
+!server/schema.sql
+!server/products.json
+!css/
+!css/*.css
+!js/
+!js/*.js
+!images/
+!images/**/*.jpg
+!images/**/*.svg

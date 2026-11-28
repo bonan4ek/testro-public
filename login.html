@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Вход в интернет-магазине TESTRO">
+    <title>Вход — TESTRO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/icons/logo.svg" alt="TESTRO">
+        </a>
+
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="order.html">Доставка</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+
+        <a href="order.html" class="cart">
+            <img src="images/icons/cart.svg" alt="">
+            Корзина
+        </a>
+        <a class="account-link" href="profile.html" aria-label="Личный кабинет">
+            <img src="images/icons/user.svg" alt="">
+            <span>Кабинет</span>
+        </a>
+    </header>
+    <main>
+        <section class="page-heading">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a>
+                <span>/</span><span>Вход</span>
+            </div>
+            <h1>Вход</h1>
+        </section>
+        <section class="account-section" aria-labelledby="login-heading">
+            <h2 id="login-heading" class="visually-hidden">Данные для входа</h2>
+            <div class="feedback-form account-panel">
+                <form id="auth-form" data-action="login" inert>
+                    <div class="form-group">
+                    <label for="email">Электронная почта</label>
+                    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" minlength="8" required>
+                </div>
+                    <button class="feedback-button" type="button" disabled>Войти</button>
+                </form>
+                <p id="auth-status" class="form-status" role="status">Для работы формы нужен JavaScript.</p>
+                <p id="auth-switch" class="form-note">Впервые на TESTRO? <a href="register.html">Зарегистрироваться</a></p>
+            </div>
+        </section>
+    </main>
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <img src="images/icons/logo.svg" alt="TESTRO">
+                </a>
+
+                <p>
+                    Оборудование для тех,<br>
+                    кто стремится к большему.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Навигация</h3>
+
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="order.html">Доставка и заказ</a>
+                <a href="contacts.html">Контакты</a>
+
+            </div>
+
+            <div class="footer-contacts">
+
+                <h3>Контакты</h3>
+
+                <p>
+                    <img src="images/icons/phone.svg" alt="">
+                    Телефон (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/email.svg" alt="">
+                    info@example.com (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/location.svg" alt="">
+                    Санкт-Петербург
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 TESTRO. Все права защищены.</p>
+        </div>
+
+    </footer>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Контакты магазина силового оборудования TESTRO">
+    <title>Контакты — TESTRO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/icons/logo.svg" alt="TESTRO">
+        </a>
+
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="order.html">Доставка</a>
+            <a href="contacts.html" class="active" aria-current="page">Контакты</a>
+        </nav>
+
+        <a href="order.html" class="cart">
+            <img src="images/icons/cart.svg" alt="">
+            Корзина
+        </a>
+        <a class="account-link" href="profile.html" aria-label="Личный кабинет">
+            <img src="images/icons/user.svg" alt="">
+            <span>Кабинет</span>
+        </a>
+    </header>
+
+    <main>
+
+        <!-- Заголовок страницы -->
+        <section class="page-heading">
+
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a>
+                <span>/</span>
+                <span>Контакты</span>
+            </div>
+
+            <p class="section-label">TESTRO — STRENGTH EQUIPMENT</p>
+
+            <h1>КОНТАКТЫ</h1>
+
+            <p class="page-description">
+                Свяжитесь с нами, если у вас возникли вопросы
+                об оборудовании, оформлении заказа или доставке.
+            </p>
+
+        </section>
+
+        <!-- Контактная информация -->
+        <section class="contacts-section">
+
+            <div class="section-heading">
+                <p class="section-label">МЫ НА СВЯЗИ</p>
+                <h2>КАК С НАМИ СВЯЗАТЬСЯ</h2>
+            </div>
+
+            <div class="contacts-grid">
+
+                <article class="contact-card">
+
+                    <img src="images/icons/phone.svg"
+                         alt=""
+                         class="contact-icon">
+
+                    <h3>Телефон</h3>
+
+                    <p>Демонстрационный контакт</p>
+
+                    <span>Ежедневно с 10:00 до 20:00</span>
+
+                </article>
+
+                <article class="contact-card">
+
+                    <img src="images/icons/email.svg"
+                         alt=""
+                         class="contact-icon">
+
+                    <h3>Электронная почта</h3>
+
+                    <p>info@example.com (демо)</p>
+
+                    <span>Вопросы и предложения</span>
+
+                </article>
+
+                <article class="contact-card">
+
+                    <img src="images/icons/location.svg"
+                         alt=""
+                         class="contact-icon">
+
+                    <h3>Местоположение</h3>
+
+                    <p>Санкт-Петербург, демонстрационный адрес</p>
+
+                    <span>Условный учебный адрес магазина и самовывоза</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Форма обратной связи -->
+        <section class="feedback-section">
+
+            <div class="feedback-layout">
+
+                <div class="feedback-info">
+
+                    <p class="section-label">ОБРАТНАЯ СВЯЗЬ</p>
+
+                    <h2>ОСТАЛИСЬ ВОПРОСЫ?</h2>
+
+                    <p>
+                        Нужна помощь с выбором оборудования?
+                        Хотите оборудовать собственный спортивный зал?
+                        Оставьте сообщение, и наши специалисты
+                        помогут подобрать подходящее решение.
+                    </p>
+
+                    <div class="feedback-benefit">
+
+                        <img src="images/icons/quality.svg" alt="">
+
+                        <div>
+                            <h3>Профессиональная консультация</h3>
+                            <p>
+                                Поможем подобрать оборудование
+                                под ваши цели и бюджет.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="feedback-benefit">
+
+                        <img src="images/icons/shield.svg" alt="">
+
+                        <div>
+                            <h3>Поддержка покупателей</h3>
+                            <p>
+                                Ответим на вопросы о продукции,
+                                гарантии и эксплуатации.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="feedback-benefit">
+
+                        <img src="images/icons/delivery.svg" alt="">
+
+                        <div>
+                            <h3>Помощь с доставкой</h3>
+                            <p>
+                                Подберём удобный способ
+                                получения оборудования.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="feedback-form">
+
+                    <h2>НАПИСАТЬ НАМ</h2>
+
+                    <form id="feedback-form" inert>
+
+                        <div class="form-group">
+
+                            <label for="feedback-name">Ваше имя *</label>
+
+                            <input type="text"
+                                   id="feedback-name"
+                                   name="name"
+                                   autocomplete="name"
+                                   placeholder="Введите ваше имя"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="feedback-email">
+                                Электронная почта *
+                            </label>
+
+                            <input type="email"
+                                   id="feedback-email"
+                                   name="email"
+                                   autocomplete="email"
+                                   placeholder="student@example.com"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="feedback-phone">
+                                Номер телефона
+                            </label>
+
+                            <input type="tel"
+                                   id="feedback-phone"
+                                   name="phone"
+                                   autocomplete="tel"
+                                   placeholder="+7 (___) ___-__-__">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="feedback-topic">
+                                Тема обращения *
+                            </label>
+
+                            <select id="feedback-topic"
+                                    name="topic"
+                                    required>
+
+                                <option value="">
+                                    Выберите тему обращения
+                                </option>
+
+                                <option value="equipment">
+                                    Выбор оборудования
+                                </option>
+
+                                <option value="order">
+                                    Вопрос по заказу
+                                </option>
+
+                                <option value="delivery">
+                                    Доставка и оплата
+                                </option>
+
+                                <option value="warranty">
+                                    Гарантия и обслуживание
+                                </option>
+
+                                <option value="cooperation">
+                                    Сотрудничество
+                                </option>
+
+                                <option value="other">
+                                    Другое
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="feedback-message">
+                                Ваше сообщение *
+                            </label>
+
+                            <textarea id="feedback-message"
+                                      name="message"
+                                      rows="6"
+                                      minlength="10"
+                                      maxlength="1000"
+                                      placeholder="Напишите ваше сообщение..."
+                                      required></textarea>
+
+                        </div>
+
+                        <label class="agreement">
+
+                            <input type="checkbox"
+                                   name="agreement"
+                                   required>
+
+                            <span>
+                                Я согласен на обработку персональных данных
+                            </span>
+
+                        </label>
+
+                        <p class="form-note">
+                            * — обязательные поля
+                        </p>
+
+                        <button type="button" disabled
+                                form="feedback-form"
+                                class="feedback-button">
+                            Отправить сообщение
+                        </button>
+
+                        <p id="feedback-status" class="form-status" role="status"></p>
+
+                        <p class="form-note">
+                            Учебная форма. Обращение сохраняется в базе TESTRO.
+                        </p>
+
+                    </form>
+                    <p id="feedback-unavailable" class="form-note">Для проверки учебного сообщения нужен JavaScript.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Часто задаваемые вопросы -->
+        <section class="faq-section">
+
+            <div class="section-heading">
+
+                <p class="section-label">ПОЛЕЗНАЯ ИНФОРМАЦИЯ</p>
+
+                <h2>ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ</h2>
+
+            </div>
+
+            <div class="faq-list">
+
+                <details class="faq-item">
+
+                    <summary>
+                        Как оформить заказ?
+                    </summary>
+
+                    <p>
+                        Выберите необходимое оборудование в каталоге,
+                        добавьте его в корзину и заполните форму
+                        оформления заказа.
+                    </p>
+
+                </details>
+
+                <details class="faq-item">
+
+                    <summary>
+                        Осуществляется ли доставка в другие города?
+                    </summary>
+
+                    <p>
+                        Да, в другие регионы России предусмотрена доставка транспортной компанией.
+                        Учебный тариф — 990 ₽, как и для курьера по Санкт-Петербургу.
+                    </p>
+
+                </details>
+
+                <details class="faq-item">
+
+                    <summary>
+                        Есть ли гарантия на оборудование?
+                    </summary>
+
+                    <p>
+                        Учебный гарантийный срок — 12 месяцев.
+                        Он указан в характеристиках каждого товара.
+                    </p>
+
+                </details>
+
+                <details class="faq-item">
+
+                    <summary>
+                        Можно ли самостоятельно забрать заказ?
+                    </summary>
+
+                    <p>
+                        Да, при оформлении заказа можно выбрать
+                        бесплатный самовывоз. Учебный адрес: Санкт-Петербург, демонстрационный адрес.
+                    </p>
+
+                </details>
+
+                <details class="faq-item">
+
+                    <summary>
+                        Подходит ли оборудование для домашнего зала?
+                    </summary>
+
+                    <p>
+                        В ассортименте TESTRO представлены товары
+                        как для домашних тренировок, так и для
+                        профессиональных спортивных залов.
+                    </p>
+
+                </details>
+
+                <details class="faq-item">
+
+                    <summary>
+                        Можно ли заказать оборудование для целого зала?
+                    </summary>
+
+                    <p>
+                        Да, для подбора комплекта оборудования
+                        можно воспользоваться формой обратной связи
+                        и выбрать тему «Сотрудничество».
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <img src="images/icons/logo.svg" alt="TESTRO">
+                </a>
+
+                <p>
+                    Оборудование для тех,<br>
+                    кто стремится к большему.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Навигация</h3>
+
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="order.html">Доставка и заказ</a>
+                <a href="contacts.html">Контакты</a>
+
+            </div>
+
+            <div class="footer-contacts">
+
+                <h3>Контакты</h3>
+
+                <p>
+                    <img src="images/icons/phone.svg" alt="">
+                    Телефон (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/email.svg" alt="">
+                    info@example.com (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/location.svg" alt="">
+                    Санкт-Петербург
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 TESTRO. Все права защищены.</p>
+        </div>
+
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/forms.js"></script>
+</body>
+</html>

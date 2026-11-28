@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Карточка товара TESTRO">
+    <title>Товар — TESTRO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/icons/logo.svg" alt="TESTRO">
+        </a>
+
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html" class="active">Каталог</a>
+            <a href="order.html">Доставка</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+
+        <a href="order.html" class="cart">
+            <img src="images/icons/cart.svg" alt="">
+            Корзина
+        </a>
+        <a class="account-link" href="profile.html" aria-label="Личный кабинет">
+            <img src="images/icons/user.svg" alt="">
+            <span>Кабинет</span>
+        </a>
+    </header>
+
+    <main>
+
+        <!-- Заголовок страницы -->
+        <section class="page-heading">
+
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a>
+                <span>/</span>
+                <a href="catalog.html">Каталог</a>
+                <span>/</span>
+                <span>О товаре</span>
+            </div>
+
+            <p class="section-label">ПРОФЕССИОНАЛЬНОЕ ОБОРУДОВАНИЕ</p>
+
+            <h1>Загрузка товара…</h1>
+
+        </section>
+
+        <!-- Основная информация о товаре -->
+        <section class="product-details" hidden>
+
+            <div class="product-layout">
+
+                <!-- Фотография товара -->
+                <div class="product-gallery">
+
+                    <img src="images/icons/logo.svg" alt="" id="main-product-image">
+
+                </div>
+
+                <!-- Информация о товаре -->
+                <div class="product-description">
+
+                    <p class="section-label">TESTRO PROFESSIONAL SERIES</p>
+
+                    <p class="product-article"></p>
+
+                    <h2>Сведения о товаре</h2>
+
+                    <p class="product-availability">
+                        В наличии
+                    </p>
+
+                    <p class="detail-price"></p>
+
+                    <p class="detail-text"></p>
+
+                    <!-- Выбор количества -->
+                    <div class="quantity-block">
+
+                        <label for="quantity">Количество:</label>
+
+                        <input type="number"
+                               id="quantity"
+                               name="quantity"
+                               min="1"
+                               max="99"
+                               value="1">
+
+                    </div>
+
+                    <div class="product-actions">
+
+                        <button type="button" class="buy-button">
+
+                            <img src="images/icons/cart.svg" alt="">
+
+                            Добавить в корзину
+
+                        </button>
+
+                        <a href="order.html" class="quick-order">
+                            Оформить заказ
+                        </a>
+
+                    </div>
+
+                    <div class="product-benefits">
+
+                        <p>
+                            <img src="images/icons/shield.svg" alt="">
+                            Учебная гарантия — 12 месяцев
+                        </p>
+
+                        <p>
+                            <img src="images/icons/delivery.svg" alt="">
+                            Доставка по России — 990 ₽, самовывоз бесплатно
+                        </p>
+
+                        <p>
+                            <img src="images/icons/quality.svg" alt="">
+                            Профессиональное оборудование
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Характеристики товара -->
+            <section class="specifications">
+
+                <div class="section-heading">
+                    <p class="section-label">ТЕХНИЧЕСКАЯ ИНФОРМАЦИЯ</p>
+                    <h2>ХАРАКТЕРИСТИКИ</h2>
+                </div>
+
+                <table class="specification-table"
+                       aria-label="Характеристики товара">
+
+                    <tbody></tbody>
+
+                </table>
+
+            </section>
+
+            <!-- Подробное описание -->
+            <section class="full-description">
+
+                <div class="section-heading">
+                    <p class="section-label">ОБОРУДОВАНИЕ TESTRO</p>
+                    <h2>ОПИСАНИЕ ТОВАРА</h2>
+                </div>
+                <p class="product-long-text"></p>
+                <a href="catalog.html" class="back-button">
+                    ← Вернуться в каталог
+                </a>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <img src="images/icons/logo.svg" alt="TESTRO">
+                </a>
+
+                <p>
+                    Оборудование для тех,<br>
+                    кто стремится к большему.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Навигация</h3>
+
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="order.html">Доставка и заказ</a>
+                <a href="contacts.html">Контакты</a>
+
+            </div>
+
+            <div class="footer-contacts">
+
+                <h3>Контакты</h3>
+
+                <p>
+                    <img src="images/icons/phone.svg" alt="">
+                    Телефон (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/email.svg" alt="">
+                    info@example.com (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/location.svg" alt="">
+                    Санкт-Петербург
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 TESTRO. Все права защищены.</p>
+        </div>
+
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>

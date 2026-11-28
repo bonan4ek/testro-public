@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Профиль и история заказов TESTRO">
+    <title>Личный кабинет — TESTRO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/icons/logo.svg" alt="TESTRO">
+        </a>
+
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="order.html">Доставка</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+
+        <a href="order.html" class="cart">
+            <img src="images/icons/cart.svg" alt="">
+            Корзина
+        </a>
+        <a class="account-link" aria-current="page" href="profile.html" aria-label="Личный кабинет">
+            <img src="images/icons/user.svg" alt="">
+            <span>Кабинет</span>
+        </a>
+    </header>
+    <main>
+        <section class="page-heading">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a>
+                <span>/</span><span>Личный кабинет</span>
+            </div>
+            <h1>Личный кабинет</h1>
+        </section>
+        <section class="account-section" aria-label="Сведения об аккаунте">
+            <p id="profile-status" class="form-status" role="status">Загрузка личного кабинета…</p>
+            <div id="profile-guest" class="account-panel" hidden>
+                <a href="login.html" class="back-button">Войти</a>
+                <a href="register.html" class="back-button">Зарегистрироваться</a>
+            </div>
+            <div id="profile-content" class="account-panel" hidden>
+                <h2>Профиль</h2>
+                <p id="profile-name"></p>
+                <p id="profile-email"></p>
+                <button id="logout-button" class="checkout-button" type="button">Выйти</button>
+                <h2>История заказов</h2>
+                <div id="order-history"></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <img src="images/icons/logo.svg" alt="TESTRO">
+                </a>
+
+                <p>
+                    Оборудование для тех,<br>
+                    кто стремится к большему.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Навигация</h3>
+
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="order.html">Доставка и заказ</a>
+                <a href="contacts.html">Контакты</a>
+
+            </div>
+
+            <div class="footer-contacts">
+
+                <h3>Контакты</h3>
+
+                <p>
+                    <img src="images/icons/phone.svg" alt="">
+                    Телефон (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/email.svg" alt="">
+                    info@example.com (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/location.svg" alt="">
+                    Санкт-Петербург
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 TESTRO. Все права защищены.</p>
+        </div>
+
+    </footer>
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

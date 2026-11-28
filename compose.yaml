@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    environment:
+      TESTRO_DB_PATH: "${TESTRO_DB_PATH:-/app/data/testro.sqlite3}"
+      TESTRO_PUBLIC_ORIGIN: "${TESTRO_PUBLIC_ORIGIN:-}"
+      TESTRO_SECURE_COOKIE: "${TESTRO_SECURE_COOKIE:-}"
+    ports:
+      - "${TESTRO_BIND_ADDRESS:-127.0.0.1}:${TESTRO_HOST_PORT:-8000}:8000"
+    volumes:
+      - testro_data:/app/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    restart: unless-stopped
+volumes:
+  testro_data:

@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Оформление заказа и доставка TESTRO">
+    <title>Доставка и заказ — TESTRO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/icons/logo.svg" alt="TESTRO">
+        </a>
+
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="order.html" class="active" aria-current="page">Доставка</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+
+        <a href="order.html" class="cart">
+            <img src="images/icons/cart.svg" alt="">
+            Корзина
+        </a>
+        <a class="account-link" href="profile.html" aria-label="Личный кабинет">
+            <img src="images/icons/user.svg" alt="">
+            <span>Кабинет</span>
+        </a>
+    </header>
+
+    <main>
+
+        <!-- Заголовок страницы -->
+        <section class="page-heading">
+
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a>
+                <span>/</span>
+                <span>Оформление заказа</span>
+            </div>
+
+            <p class="section-label">TESTRO — STRENGTH EQUIPMENT</p>
+
+            <h1>ОФОРМЛЕНИЕ ЗАКАЗА</h1>
+
+            <p class="page-description">
+                Проверьте выбранные товары, заполните контактные
+                данные и выберите удобный способ доставки.
+            </p>
+
+        </section>
+
+        <!-- Оформление заказа -->
+        <section class="order-section">
+    <h2 class="visually-hidden">Корзина и данные заказа</h2>
+
+            <div class="order-layout">
+
+                <div class="order-main">
+
+                    <!-- Корзина -->
+                    <section class="order-cart">
+
+                        <div class="section-heading">
+                            <p class="section-label">ВАШИ ПОКУПКИ</p>
+                            <h2>КОРЗИНА</h2>
+                        </div>
+
+                        <div id="cart-items"></div>
+                        <p id="cart-status" class="form-status" role="status"></p>
+
+                        <a href="catalog.html" class="back-button">
+                            ← Продолжить покупки
+                        </a>
+
+                    </section>
+
+                    <!-- Форма оформления заказа -->
+                    <section class="order-form-section">
+
+                        <div class="section-heading">
+                            <p class="section-label">ДАННЫЕ ПОКУПАТЕЛЯ</p>
+                            <h2>КОНТАКТНАЯ ИНФОРМАЦИЯ</h2>
+                        </div>
+
+                        <form id="order-form" inert>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="first-name">Имя *</label>
+
+                                    <input type="text"
+                                           id="first-name"
+                                           name="firstName"
+                                           autocomplete="given-name"
+                                           placeholder="Введите имя"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="last-name">Фамилия *</label>
+
+                                    <input type="text"
+                                           id="last-name"
+                                           name="lastName"
+                                           autocomplete="family-name"
+                                           placeholder="Введите фамилию"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+    <label for="phone">Телефон *</label>
+
+    <input type="tel"
+           id="phone"
+           name="phone"
+           autocomplete="tel"
+           placeholder="+7 (___) ___-__-__" required>
+</div>
+
+                                <div class="form-group">
+                                    <label for="email">Электронная почта *</label>
+
+                                    <input type="email"
+                                           id="email"
+                                           name="email"
+                                           autocomplete="email"
+                                           placeholder="student@example.com"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="city">Город *</label>
+
+                                    <input type="text"
+                                           id="city"
+                                           name="city"
+                                           autocomplete="address-level2"
+                                           placeholder="Санкт-Петербург"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="address">Адрес доставки *</label>
+
+                                    <input type="text"
+                                           id="address"
+                                           name="address"
+                                           autocomplete="address-line1"
+                                           placeholder="Улица, дом, квартира">
+                                </div>
+
+                            </div>
+
+                            <!-- Способ доставки -->
+                            <fieldset class="form-options">
+
+                                <legend>Способ доставки</legend>
+
+                                <label class="option-item">
+
+                                    <input type="radio"
+                                           name="delivery"
+                                           value="courier"
+                                           checked>
+
+                                    <span>
+                                        <strong>Курьерская доставка</strong>
+                                        <small>По Санкт-Петербургу — 990 ₽</small>
+                                    </span>
+
+                                </label>
+
+                                <label class="option-item">
+
+                                    <input type="radio"
+                                           name="delivery"
+                                           value="pickup">
+
+                                    <span>
+                                        <strong>Самовывоз</strong>
+                                        <small>Бесплатное получение заказа</small>
+                                    </span>
+
+                                </label>
+
+                                <label class="option-item">
+
+                                    <input type="radio"
+                                           name="delivery"
+                                           value="transport">
+
+                                    <span>
+                                        <strong>Транспортная компания</strong>
+                                        <small>В другие регионы России — 990 ₽ (учебный тариф)</small>
+                                    </span>
+
+                                </label>
+
+                            </fieldset>
+
+                            <!-- Способ оплаты -->
+                            <fieldset class="form-options">
+
+                                <legend>Способ оплаты</legend>
+
+                                <label class="option-item">
+
+                                    <input type="radio"
+                                           name="payment"
+                                           value="card"
+                                           checked>
+
+                                    <span>
+                                        <strong>Банковская карта</strong>
+                                        <small>Безналичная оплата заказа</small>
+                                    </span>
+
+                                </label>
+
+                                <label class="option-item">
+
+                                    <input type="radio"
+                                           name="payment"
+                                           value="receipt">
+
+                                    <span>
+                                        <strong>При получении</strong>
+                                        <small>Оплата после получения товара</small>
+                                    </span>
+
+                                </label>
+
+                            </fieldset>
+
+                            <!-- Комментарий -->
+                            <div class="form-group">
+
+                                <label for="comment">
+                                    Комментарий к заказу
+                                </label>
+
+                                <textarea id="comment"
+                                          name="comment"
+                                          rows="5"
+                                          placeholder="Дополнительная информация о заказе"></textarea>
+
+                            </div>
+
+                            <!-- Согласие -->
+                            <label class="agreement">
+
+                                <input type="checkbox"
+                                       name="agreement"
+                                       required>
+
+                                <span>
+                                    Я согласен на обработку персональных данных
+                                </span>
+
+                            </label>
+
+                            <p class="form-note">
+                                * — обязательные поля
+                            </p>
+
+                            <p class="form-note">
+                                Заказ сохраняется в личном кабинете. Реальная оплата не выполняется.
+                            </p>
+
+                        </form>
+
+                    </section>
+
+                </div>
+
+                <!-- Итоговая стоимость -->
+                <section class="order-summary" aria-labelledby="order-summary-heading">
+
+                    <p class="section-label">ВАШ ЗАКАЗ</p>
+
+                    <h2 id="order-summary-heading">ИТОГО</h2>
+
+                    <div class="summary-row">
+                        <span>Товары (0 шт.)</span>
+                        <strong>0 ₽</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Доставка</span>
+                        <strong>0 ₽</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Скидка</span>
+                        <strong>0 ₽</strong>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>К оплате</span>
+                        <strong>0 ₽</strong>
+                    </div>
+
+                    <button type="button" disabled
+                            form="order-form"
+                            class="checkout-button">
+                        Подтвердить заказ
+                    </button>
+
+                    <p id="order-account" class="summary-note" hidden>Для оформления <a href="login.html?next=order">войдите в аккаунт</a>.</p>
+                    <p id="order-status" class="form-status" role="status">Для проверки учебного заказа нужен JavaScript.</p>
+
+                    <p class="summary-note">
+                        Учебный заказ. Реальная оплата не выполняется.
+                    </p>
+
+                    <div class="summary-guarantee">
+
+                        <img src="images/icons/shield.svg" alt="">
+
+                        <p>Учебные условия гарантии — 12 месяцев</p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+        <!-- Информация о доставке -->
+        <section class="delivery-section">
+
+            <div class="section-heading">
+                <p class="section-label">УСЛОВИЯ ПОЛУЧЕНИЯ</p>
+                <h2>ДОСТАВКА И ОПЛАТА</h2>
+            </div>
+
+            <div class="advantages-grid">
+
+                <article class="advantage">
+
+                    <img src="images/icons/delivery.svg"
+                         alt=""
+                         class="advantage-icon">
+
+                    <h3>Курьерская доставка</h3>
+
+                    <p>
+                        Доставка по Санкт-Петербургу.
+                        Учебный тариф — 990 ₽. В другие регионы доставляет транспортная компания по тому же учебному тарифу.
+                    </p>
+
+                </article>
+
+                <article class="advantage">
+
+                    <img src="images/icons/location.svg"
+                         alt=""
+                         class="advantage-icon">
+
+                    <h3>Самовывоз</h3>
+
+                    <p>
+                        Бесплатный самовывоз. Учебный адрес: Санкт-Петербург, демонстрационный адрес.
+                    </p>
+
+                </article>
+
+                <article class="advantage">
+
+                    <img src="images/icons/shield.svg"
+                         alt=""
+                         class="advantage-icon">
+
+                    <h3>Удобная оплата</h3>
+
+                    <p>
+                        Оплата банковской картой
+                        или при получении заказа.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <img src="images/icons/logo.svg" alt="TESTRO">
+                </a>
+
+                <p>
+                    Оборудование для тех,<br>
+                    кто стремится к большему.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Навигация</h3>
+
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="order.html">Доставка и заказ</a>
+                <a href="contacts.html">Контакты</a>
+
+            </div>
+
+            <div class="footer-contacts">
+
+                <h3>Контакты</h3>
+
+                <p>
+                    <img src="images/icons/phone.svg" alt="">
+                    Телефон (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/email.svg" alt="">
+                    info@example.com (демо)
+                </p>
+
+                <p>
+                    <img src="images/icons/location.svg" alt="">
+                    Санкт-Петербург
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 TESTRO. Все права защищены.</p>
+        </div>
+
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/forms.js"></script>
+</body>
+</html>

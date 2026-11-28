@@ -1,0 +1,185 @@
+[
+  {
+    "id": 1,
+    "name": "Олимпийский гриф TESTRO 20 кг",
+    "category": "barbells",
+    "price": 14990,
+    "image": "images/products/product_barbell.jpg",
+    "description": "Стальной олимпийский гриф для базовых силовых упражнений.",
+    "specs": {
+      "Вес": "20 кг",
+      "Длина": "2200 мм",
+      "Посадочный диаметр": "50 мм",
+      "Материал": "Сталь",
+      "Диаметр хвата": "28 мм"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Комплект дисков TESTRO 100 кг",
+    "category": "weights",
+    "price": 24990,
+    "image": "images/products/product_plates.jpg",
+    "description": "Комплект дисков для регулировки нагрузки на штанге.",
+    "specs": {
+      "Общий вес": "100 кг",
+      "Посадочный диаметр": "50 мм"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Силовая рама TESTRO R1",
+    "category": "racks",
+    "price": 49990,
+    "image": "images/products/product_rack.jpg",
+    "description": "Рама для приседаний и жима со страховочными упорами.",
+    "specs": {
+      "Тип": "Силовая рама",
+      "Материал": "Сталь"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Атлетический пояс TESTRO",
+    "category": "accessories",
+    "price": 4990,
+    "image": "images/products/product_belt.jpg",
+    "description": "Пояс для поддержки корпуса при силовых упражнениях.",
+    "specs": {
+      "Тип": "Атлетический пояс",
+      "Назначение": "Силовые тренировки"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Гексагональные гантели TESTRO",
+    "category": "weights",
+    "price": 7990,
+    "image": "images/products/product_dumbbells.jpg",
+    "description": "Гантели с шестигранными головками для силовых тренировок.",
+    "specs": {
+      "Форма": "Шестигранная",
+      "Тип": "Гантели"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Чугунная гиря TESTRO 24 кг",
+    "category": "weights",
+    "price": 5490,
+    "image": "images/products/product_kettlebell.jpg",
+    "description": "Чугунная гиря для махов и силовых упражнений.",
+    "specs": {
+      "Вес": "24 кг",
+      "Материал": "Чугун"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Регулируемая скамья TESTRO B1",
+    "category": "benches",
+    "price": 19990,
+    "image": "images/products/product_bench.jpg",
+    "description": "Скамья с регулируемым наклоном для жимов.",
+    "specs": {
+      "Тип": "Регулируемая",
+      "Назначение": "Жимы"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Блочный тренажёр TESTRO C1",
+    "category": "machines",
+    "price": 89990,
+    "image": "images/products/product_cable.jpg",
+    "description": "Блочная система для тяговых упражнений.",
+    "specs": {
+      "Тип": "Блочный",
+      "Назначение": "Тяги"
+    }
+  },
+  {
+    "id": 9,
+    "name": "Стойки для приседаний TESTRO S1",
+    "category": "racks",
+    "price": 22990,
+    "image": "images/products/product_squat_stand.jpg",
+    "description": "Стойки для размещения штанги при приседаниях.",
+    "specs": {
+      "Тип": "Стойки",
+      "Материал": "Сталь"
+    }
+  },
+  {
+    "id": 10,
+    "name": "Изогнутый EZ-гриф TESTRO",
+    "category": "barbells",
+    "price": 6990,
+    "image": "images/products/product_ez_bar.jpg",
+    "description": "Изогнутый гриф для упражнений на руки.",
+    "specs": {
+      "Форма": "EZ",
+      "Материал": "Сталь"
+    }
+  },
+  {
+    "id": 11,
+    "name": "Замки для олимпийского грифа",
+    "category": "accessories",
+    "price": 1490,
+    "image": "images/products/product_collars.jpg",
+    "description": "Замки для фиксации дисков на грифе.",
+    "specs": {
+      "Посадочный диаметр": "50 мм",
+      "Тип": "Замки"
+    }
+  },
+  {
+    "id": 12,
+    "name": "Настенный турник TESTRO",
+    "category": "accessories",
+    "price": 8990,
+    "image": "images/products/product_pullup.jpg",
+    "description": "Турник для подтягиваний с настенным креплением.",
+    "specs": {
+      "Крепление": "Настенное",
+      "Назначение": "Подтягивания"
+    }
+  },
+  {
+    "id": 13,
+    "name": "Резиновое покрытие TESTRO",
+    "category": "accessories",
+    "price": 2490,
+    "image": "images/products/product_mats.jpg",
+    "description": "Покрытие для защиты пола в тренировочной зоне.",
+    "specs": {
+      "Материал": "Резина",
+      "Назначение": "Защита пола"
+    }
+  },
+  {
+    "id": 14,
+    "name": "Комплект штанги TESTRO 120 кг",
+    "category": "barbells",
+    "price": 34990,
+    "image": "images/products/product_loaded_barbell.jpg",
+    "description": "Набор грифа и дисков для силовых тренировок.",
+    "specs": {
+      "Общий вес": "120 кг",
+      "Тип": "Комплект штанги"
+    }
+  },
+  {
+    "id": 15,
+    "name": "Комплект гантелей со стойкой",
+    "category": "weights",
+    "price": 79990,
+    "image": "images/products/product_dumbbell_set.jpg",
+    "description": "Набор гантелей со стойкой для хранения.",
+    "specs": {
+      "Комплектация": "Гантели и стойка",
+      "Назначение": "Силовые тренировки"
+    }
+  }
+]
