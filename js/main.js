@@ -18,6 +18,7 @@ async function api(path, data) {
     if (!response.ok || result === null) {
         const error = new Error(result?.detail || 'Не удалось выполнить запрос.');
         error.status = response.status;
+        error.retryAfter = Number(response.headers.get('Retry-After')) || 0;
         throw error;
     }
     return result;

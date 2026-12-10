@@ -40,6 +40,14 @@ class Register(Login):
         return self
 
 
+class RegistrationToken(Input):
+    token: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{43}$")]
+
+
+class RegistrationCode(RegistrationToken):
+    code: Annotated[str, StringConstraints(pattern=r"^[0-9]{6}$")]
+
+
 class Item(Input):
     id: Annotated[int, Field(strict=True, ge=1, le=2147483647)]
     qty: Annotated[int, Field(strict=True, ge=1, le=99)]

@@ -16,6 +16,18 @@ CREATE TABLE IF NOT EXISTS products (
     specs TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS pending_registrations (
+    email TEXT PRIMARY KEY NOT NULL,
+    name TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    code_hash TEXT NOT NULL,
+    sent_at INTEGER NOT NULL,
+    started_at INTEGER NOT NULL,
+    send_count INTEGER NOT NULL,
+    attempts_left INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS sessions (
     token_hash TEXT PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

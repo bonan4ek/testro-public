@@ -45,7 +45,8 @@ for (const form of document.querySelectorAll('#order-form, #feedback-form')) {
             if (field.name === 'address') message = 'Укажите адрес доставки.';
         } else if (field.type === 'email' && value && field.validity.typeMismatch) {
             message = 'Введите корректный email.';
-        } else if (field.type === 'tel' && value && !/^7\d{10}$/.test(phoneDigits(value))) {
+        } else if (field.type === 'tel' && value &&
+            (!/^[+0-9 ()-]+$/.test(value) || !/^7\d{10}$/.test(phoneDigits(value)))) {
             message = 'Введите российский номер телефона.';
         } else if (field.name === 'message' && value.length < 10) {
             message = 'Введите не менее 10 символов.';
@@ -60,7 +61,7 @@ for (const form of document.querySelectorAll('#order-form, #feedback-form')) {
             if (field.type === 'tel') {
                 // Форматируем после ввода, чтобы не мешать редактированию номера.
                 const digits = phoneDigits(field.value);
-                if (/^7\d{10}$/.test(digits)) {
+                if (/^[+0-9 ()-]+$/.test(field.value.trim()) && /^7\d{10}$/.test(digits)) {
                     field.value = digits.replace(/^7(\d{3})(\d{3})(\d{2})(\d{2})$/, '+7 ($1) $2-$3-$4');
                 }
             }
@@ -111,7 +112,12 @@ for (const form of document.querySelectorAll('#order-form, #feedback-form')) {
                 // При повторной отправке после сетевой ошибки используем тот же номер запроса.
                 const fingerprint = JSON.stringify(values);
                 if (pendingOrder?.fingerprint !== fingerprint) {
-                    pendingOrder = {fingerprint, id: crypto.randomUUID()};
+                    // Случайный UUID нужен и при запуске по HTTP в локальной сети.
+                    const bytes = crypto.getRandomValues(new Uint8Array(16));
+                    bytes[6] = (bytes[6] & 15) | 64;
+                    bytes[8] = (bytes[8] & 63) | 128;
+                    const hex = Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
+                    pendingOrder = {fingerprint, id: hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5')};
                 }
                 const result = await api('orders', {...values, request_id: pendingOrder.id});
                 pendingOrder = null;
