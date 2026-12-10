@@ -39,9 +39,9 @@ def prepare_database(database):
 
 def main():
     database = Path(os.getenv("TESTRO_DB_PATH") or DATA_DIR / "testro.sqlite3")
-    if database.parent != DATA_DIR or database.name in ("", ".", ".."):
-        raise ValueError("TESTRO_DB_PATH должен указывать на файл в /app/data.")
-    if os.getenv("RAILWAY_ENVIRONMENT_ID") and os.getenv("RAILWAY_VOLUME_MOUNT_PATH") != str(DATA_DIR):
+    if os.getenv("RAILWAY_ENVIRONMENT_ID") and (
+        os.getenv("RAILWAY_VOLUME_MOUNT_PATH") != str(DATA_DIR) or database.parent != DATA_DIR
+    ):
         raise ValueError("В Railway подключите том к /app/data и укажите файл SQLite внутри него.")
 
     if os.geteuid() == 0:

@@ -14,7 +14,7 @@ COPY server/ ./server/
 COPY css/ ./css/
 COPY js/ ./js/
 COPY images/ ./images/
-COPY index.html catalog.html product.html order.html contacts.html register.html verify.html login.html profile.html ./
+COPY index.html catalog.html product.html order.html contacts.html register.html login.html profile.html ./
 
 USER 10001:10001
 EXPOSE 8000

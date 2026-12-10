@@ -11,13 +11,6 @@ erDiagram
         TEXT email UK
         TEXT password_hash
     }
-    pending_registrations {
-        TEXT email PK
-        TEXT password_hash
-        TEXT token_hash UK
-        TEXT code_hash
-        INTEGER attempts_left
-    }
     sessions {
         TEXT token_hash PK
         INTEGER user_id FK
@@ -48,7 +41,5 @@ erDiagram
 ```
 
 Обращение может отправить гость, поэтому `feedback` хранит его контакты и не зависит от существования аккаунта. Заказ содержит хотя бы одну позицию, это проверяется сервером при оформлении. `orders.request_id` вместе с `user_id` защищает от дублирования заказа при повторе запроса.
-
-Заявка на регистрацию хранится отдельно от пользователей. После проверки кода сервер создаёт строку в `users` и удаляет заявку. Истёкшие заявки удаляются при следующей регистрации.
 
 [Полный список полей](../README.md#база-данных) · [SQL-схема](../server/schema.sql)

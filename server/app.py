@@ -14,14 +14,13 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .database import ROOT, connect, initialize
-from .models import Feedback, Login, Order, Register, RegistrationCode, RegistrationToken
-from .registration import confirm_email, resend_code, start_registration
+from .models import Feedback, Login, Order, Register
 from .settings import PUBLIC_ORIGIN, SECURE_COOKIE
 
 COOKIE = "testro_session"
 SESSION_SECONDS = 7 * 24 * 3600
 hasher = PasswordHasher()
-PAGES = {"index", "catalog", "product", "order", "contacts", "register", "verify", "login", "profile"}
+PAGES = {"index", "catalog", "product", "order", "contacts", "register", "login", "profile"}
 
 
 @asynccontextmanager
@@ -111,20 +110,19 @@ def product(product_id: Annotated[int, Path(ge=1, le=2147483647)]):
     return product_data(row)
 
 
-@app.post("/api/register", status_code=202, dependencies=Post, tags=["Пользователи"])
-def register(data: Register, response: Response):
-    response.headers["Cache-Control"] = "no-store"
-    return start_registration(data, hasher)
-
-
-@app.post("/api/register/resend", dependencies=Post, tags=["Пользователи"])
-def resend_registration(data: RegistrationToken):
-    return resend_code(data.token)
-
-
-@app.post("/api/register/verify", status_code=201, dependencies=Post, tags=["Пользователи"])
-def verify_registration(data: RegistrationCode):
-    return confirm_email(data.token, data.code)
+@app.post("/api/register", status_code=201, dependencies=Post, tags=["Пользователи"])
+def register(data: Register):
+    email = str(data.email).casefold()
+    password_hash = hasher.hash(data.password)
+    try:
+        with connect() as db:
+            row = db.execute(
+                "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?) RETURNING id, name, email",
+                (data.name, email, password_hash),
+            ).fetchone()
+    except sqlite3.IntegrityError as exc:
+        raise HTTPException(409, "Пользователь с таким email уже существует.") from exc
+    return dict(row)
 
 
 @app.post("/api/login", dependencies=Post, tags=["Пользователи"])

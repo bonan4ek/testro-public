@@ -22,14 +22,9 @@ authForm.addEventListener('submit', async event => {
     authButton.disabled = true;
     authStatus.textContent = 'Подождите…';
     try {
-        const result = await api(action, data);
+        await api(action, data);
         if (action === 'register') {
-            sessionStorage.setItem('testro-registration', JSON.stringify({
-                token: result.token,
-                email: result.email,
-                resendAt: Date.now() + result.retry_after * 1000
-            }));
-            location.replace('verify.html' + nextQuery);
+            location.replace('login.html?registered=1' + (orderReturn ? '&next=order' : ''));
         } else {
             location.replace(orderReturn ? 'order.html' : 'profile.html');
         }
