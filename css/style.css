@@ -1984,12 +1984,16 @@ footer h3 {
 .filter-box select,
 .currency-panel select {
     appearance: none;
-    padding-right: 30px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23F2F2F2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='m1.5 1 4 4 4-4' fill='none' stroke='%23F2F2F2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-origin: border-box;
-    background-position: right 16px center;
+    background-position: right 24px center;
     background-size: 10px 6px;
+}
+
+.currency-panel select {
+    padding-left: 4px;
 }
 .field-error {display:block;color:#ff9693;font-size:13px;margin-top:5px;}
 [aria-invalid="true"] {outline:1px solid #ff9693;}
