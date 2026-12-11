@@ -1979,6 +1979,18 @@ footer h3 {
 /* Практическая работа №2 */
 .currency-panel {display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0;color:#B5B7BC;}
 .currency-panel select,.currency-panel button {background:#202126;color:#F2F2F2;border:1px solid #999BA1;padding:10px;font:inherit;}
+
+/* Одинаковый отступ стрелок в списках каталога. */
+.filter-box select,
+.currency-panel select {
+    appearance: none;
+    padding-right: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23F2F2F2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-position: right 16px center;
+    background-size: 10px 6px;
+}
 .field-error {display:block;color:#ff9693;font-size:13px;margin-top:5px;}
 [aria-invalid="true"] {outline:1px solid #ff9693;}
 .form-status {color:#F2F2F2;line-height:1.5;}
