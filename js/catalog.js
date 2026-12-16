@@ -6,6 +6,9 @@ const productsStatus = document.querySelector('#products-status');
 const currency = document.querySelector('#currency');
 const currencyStatus = document.querySelector('#currency-status');
 const retry = document.querySelector('#currency-retry');
+const moreProducts = document.querySelector('#more-products');
+let visibleCount = 6;
+let searchRequest = 0;
 let cards = [];
 let rates;
 let loadingRates = false;
@@ -15,20 +18,27 @@ if ([...category.options].some(option => option.value === initialCategory)) {
     category.value = initialCategory;
 }
 
-function filter() {
-    const query = search.value.trim().toLowerCase();
-    const list = cards.filter(card => card.querySelector('h3').textContent.toLowerCase().includes(query)
+function productMatchesQuery(name, query) {
+    const normalize = text => text.toLowerCase().replaceAll('ё', 'е');
+    return normalize(name).includes(normalize(query.trim()));
+}
+
+function filter(count = 6) {
+    visibleCount = count;
+    const list = cards.filter(card => productMatchesQuery(card.querySelector('h3').textContent, search.value)
         && (category.value === 'all' || card.dataset.category === category.value));
     if (sort.value === 'price-asc') list.sort((a, b) => a.dataset.price - b.dataset.price);
     if (sort.value === 'price-desc') list.sort((a, b) => b.dataset.price - a.dataset.price);
     if (sort.value === 'name') list.sort((a, b) =>
         a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent, 'ru'));
-    grid.replaceChildren(...list);
+    grid.replaceChildren(...list.slice(0, visibleCount));
+    moreProducts.hidden = visibleCount >= list.length;
     document.querySelector('#product-count').textContent = list.length;
     document.querySelector('#no-products').hidden = list.length !== 0 || !!productsStatus.textContent;
 }
 
 function showPrices() {
+    if (!rates) currency.value = 'RUB';
     const code = currency.value;
     const formatter = code === 'RUB' || !rates ? null
         : new Intl.NumberFormat('ru-RU', {style: 'currency', currency: code});
@@ -42,6 +52,9 @@ function showPrices() {
 async function loadRates() {
     if (loadingRates) return;
     loadingRates = true;
+    rates = null;
+    currency.disabled = true;
+    showPrices();
     retry.disabled = true;
     currencyStatus.textContent = 'Загрузка курса…';
     try {
@@ -50,10 +63,13 @@ async function loadRates() {
         });
         if (!response.ok) throw new Error('Ошибка загрузки курса');
         const data = await response.json();
-        rates = Object.fromEntries(['USD', 'EUR'].map(code =>
-            [code, data.Valute[code].Value / data.Valute[code].Nominal]));
-        if (!Object.values(rates).every(value => Number.isFinite(value) && value > 0)) {
-            throw new Error('Некорректный курс');
+        if (typeof data.Date !== 'string' || !Number.isFinite(Date.parse(data.Date))) throw new Error();
+        rates = {};
+        for (const code of ['USD', 'EUR']) {
+            const {Value, Nominal} = data.Valute[code];
+            if (!Number.isFinite(Value) || Value <= 0 || !Number.isSafeInteger(Nominal) || Nominal <= 0
+                || !Number.isFinite(1 / (Value / Nominal))) throw new Error('Некорректный курс');
+            rates[code] = Value / Nominal;
         }
         currencyStatus.textContent = 'Курс ЦБ РФ: ' + new Date(data.Date).toLocaleDateString('ru-RU');
     } catch {
@@ -62,29 +78,37 @@ async function loadRates() {
         currencyStatus.textContent = 'Не удалось загрузить курс. Цены в рублях.';
     } finally {
         loadingRates = false;
+        currency.disabled = !rates;
         retry.disabled = false;
         showPrices();
     }
 }
 
 async function showCatalog() {
+    const request = ++searchRequest;
+    const query = search.value.trim();
+    productsStatus.textContent = 'Загрузка товаров…';
+    cards = [];
+    filter();
     try {
-        cards = (await api('products')).map(productCard);
+        const products = await api(query ? 'products?q=' + encodeURIComponent(query) : 'products');
+        // Запоздалый ответ предыдущего поиска не должен заменить текущую выдачу.
+        if (request !== searchRequest) return;
+        cards = products.map(productCard);
         productsStatus.textContent = '';
         showPrices();
         filter();
     } catch (error) {
-        productsStatus.textContent = error.message;
+        if (request === searchRequest) productsStatus.textContent = error.message;
     }
 }
 
-search.addEventListener('input', filter);
-category.addEventListener('change', filter);
-sort.addEventListener('change', filter);
-currency.addEventListener('change', () => {
-    if (currency.value !== 'RUB' && !rates) loadRates();
-    else showPrices();
-});
+search.addEventListener('input', showCatalog);
+category.addEventListener('change', () => filter());
+sort.addEventListener('change', () => filter());
+moreProducts.addEventListener('click', () => filter(visibleCount + 6));
+currency.addEventListener('change', showPrices);
+window.addEventListener('pageshow', showPrices);
 retry.addEventListener('click', loadRates);
 loadRates();
 showCatalog();

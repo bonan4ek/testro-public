@@ -133,8 +133,8 @@
                                            id="email"
                                            name="email"
                                            autocomplete="email"
-                                           placeholder="student@example.com"
-                                           required>
+                                           placeholder="Email из аккаунта"
+                                           readonly>
                                 </div>
 
                                 <div class="form-group">
@@ -317,6 +317,7 @@
 
                     <p id="order-account" class="summary-note" hidden>Для оформления <a href="login.html?next=order">войдите в аккаунт</a>.</p>
                     <p id="order-status" class="form-status" role="status">Для проверки учебного заказа нужен JavaScript.</p>
+                    <button id="order-retry" type="button" class="checkout-button" hidden>Проверить заказ и обновить корзину</button>
 
                     <p class="summary-note">
                         Учебный заказ. Реальная оплата не выполняется.
@@ -454,8 +455,10 @@
 
     </footer>
 
-    <script src="js/main.js"></script>
-    <script src="js/cart.js"></script>
-    <script src="js/forms.js"></script>
+    <script src="js/main.js?v=2"></script>
+    <script src="js/cart-store.js"></script>
+    <script src="js/cart.js?v=2"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/forms.js?v=2"></script>
 </body>
 </html>

@@ -18,42 +18,52 @@ async function api(path, data) {
     if (!response.ok || result === null) {
         const error = new Error(result?.detail || 'Не удалось выполнить запрос.');
         error.status = response.status;
+        error.pendingId = result?.pending_id;
         throw error;
     }
     return result;
 }
 
-function getCart() {
+const cartKey = 'testro-cart';
+
+function readCartState() {
     try {
-        const rows = JSON.parse(localStorage.getItem('testro-cart') || '[]');
-        if (!Array.isArray(rows)) return [];
-        return rows.filter(row => row && Number.isInteger(row.id) && row.id > 0 &&
-            Number.isInteger(row.qty) && row.qty >= 1 && row.qty <= 99);
+        const saved = JSON.parse(localStorage.getItem(cartKey) ?? '[]');
+        // Пока нет незавершённых заказов, сохраняем прежний формат корзины.
+        const state = Array.isArray(saved) ? {items: saved, pending: {}} : saved;
+        const validRows = rows => Array.isArray(rows) && rows.every(row =>
+            Number.isInteger(row.id) && row.id > 0 && Number.isInteger(row.qty) && row.qty >= 1 && row.qty <= 99);
+        if (!validRows(state.items) || !state.pending || typeof state.pending !== 'object' ||
+            Array.isArray(state.pending) || !Object.values(state.pending).every(order =>
+                /^[0-9a-f-]{36}$/i.test(order.id) && validRows(order.items) && validRows(order.deduct) &&
+                typeof order.cleared === 'boolean')) {
+            throw new Error();
+        }
+        return state;
     } catch {
-        return [];
+        // При сбое чтения нельзя записывать поверх корзины пустой массив.
+        throw new Error('Не удалось прочитать корзину. Проверьте доступ к хранилищу браузера.');
     }
 }
 
-function saveCart(rows) {
-    try {
-        localStorage.setItem('testro-cart', JSON.stringify(rows));
-        updateCartBadge();
-        return true;
-    } catch {
-        return false;
-    }
+function getCart() {
+    return readCartState().items;
 }
 
 function updateCartBadge() {
     const link = document.querySelector('header .cart');
-    const quantity = getCart().reduce((sum, row) => sum + row.qty, 0);
     let badge = link.querySelector('.cart-count');
     if (!badge) {
         badge = document.createElement('span');
         badge.className = 'cart-count';
         link.append(badge);
     }
-    badge.textContent = '(' + quantity + ')';
+    try {
+        const quantity = getCart().reduce((sum, row) => sum + row.qty, 0);
+        badge.textContent = '(' + quantity + ')';
+    } catch {
+        badge.textContent = '(?)';
+    }
 }
 
 updateCartBadge();

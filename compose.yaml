@@ -4,6 +4,7 @@ services:
     environment:
       TESTRO_DB_PATH: "${TESTRO_DB_PATH:-/app/data/testro.sqlite3}"
       TESTRO_PUBLIC_ORIGIN: "${TESTRO_PUBLIC_ORIGIN:-}"
+      TESTRO_HTTPS_PROXY: "${TESTRO_HTTPS_PROXY:-0}"
       TESTRO_SECURE_COOKIE: "${TESTRO_SECURE_COOKIE:-}"
     ports:
       - "${TESTRO_BIND_ADDRESS:-127.0.0.1}:${TESTRO_HOST_PORT:-8000}:8000"

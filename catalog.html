@@ -104,7 +104,7 @@
 
             </div>
 
-            <div class="currency-panel"><label for="currency">Валюта цен: </label><select id="currency"><option value="RUB">RUB</option><option value="USD">USD</option><option value="EUR">EUR</option></select> <span id="currency-status" role="status"></span> <button type="button" id="currency-retry">Обновить курс</button></div>
+            <div class="currency-panel"><label for="currency">Валюта цен: </label><select id="currency" disabled><option value="RUB">RUB</option><option value="USD">USD</option><option value="EUR">EUR</option></select> <span id="currency-status" role="status"></span> <button type="button" id="currency-retry">Обновить курс</button></div>
             <p class="currency-note">Цены в USD и EUR справочные. Карточка товара и заказ используют рубли.</p>
             <div class="catalog-summary" aria-live="polite">
                 <p>Найдено товаров: <strong id="product-count">0</strong></p>
@@ -114,6 +114,7 @@
             <p id="no-products" hidden role="status">Товары не найдены</p>
             <p id="products-status" class="form-status" role="status">Загрузка товаров…</p>
             <div class="product-grid"></div>
+            <button type="button" class="profile-button show-more" id="more-products" hidden>Показать ещё</button>
 
         </section>
 

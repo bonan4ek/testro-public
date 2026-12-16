@@ -1,17 +1,22 @@
 async function showProduct() {
-    const id = new URLSearchParams(location.search).get('id') ?? '1';
+    const ids = new URLSearchParams(location.search).getAll('id');
+    const id = ids[0];
     const heading = document.querySelector('h1');
-    let item;
-    try {
-        item = await api('products/' + encodeURIComponent(id));
-    } catch (error) {
-        heading.textContent = error.status === 404 ? 'Товар не найден' : error.message;
+    function unavailable(message = 'Товар не найден') {
+        heading.textContent = message;
+        document.title = message + ' — TESTRO';
         const back = document.createElement('a');
         back.className = 'back-button';
         back.href = 'catalog.html';
         back.textContent = 'Вернуться в каталог';
         heading.after(back);
-        return;
+    }
+    if (ids.length !== 1 || !/^[1-9][0-9]*$/.test(id) || Number(id) > 2147483647) return unavailable();
+    let item;
+    try {
+        item = await api('products/' + id);
+    } catch (error) {
+        return unavailable(error.status === 404 ? undefined : error.message);
     }
     const set = (selector, value) => document.querySelector(selector).textContent = value;
     heading.textContent = item.name;
@@ -40,7 +45,7 @@ async function showProduct() {
     msg.className = 'form-status';
     msg.setAttribute('role', 'status');
     document.querySelector('.product-actions').after(msg);
-    function addItem() {
+    async function addItem() {
         const quantity = document.querySelector('#quantity');
         const requested = Number(quantity.value);
         if (!Number.isInteger(requested) || requested < 1 || requested > 99) {
@@ -50,20 +55,20 @@ async function showProduct() {
             return false;
         }
         quantity.removeAttribute('aria-invalid');
-        const cart = getCart();
-        const previous = cart.find(row => row.id === item.id);
-        const available = 99 - (previous?.qty || 0);
-        // При превышении лимита корзина остаётся прежней, в том числе при быстром заказе.
-        if (requested > available) {
-            msg.textContent = available
-                ? 'Можно добавить ещё ' + available + ' шт. этого товара.'
-                : 'В корзине уже 99 шт. этого товара.';
-            return false;
-        }
-        if (previous) previous.qty += requested;
-        else cart.push({id: item.id, qty: requested});
-        if (!saveCart(cart)) {
-            msg.textContent = 'Не удалось сохранить корзину.';
+        try {
+            await changeCart(({items}) => {
+                const previous = items.find(row => row.id === item.id);
+                const available = 99 - (previous?.qty || 0);
+                if (requested > available) {
+                    throw new Error(available
+                        ? 'Можно добавить ещё ' + available + ' шт. этого товара.'
+                        : 'В корзине уже 99 шт. этого товара.');
+                }
+                if (previous) previous.qty += requested;
+                else items.push({id: item.id, qty: requested});
+            });
+        } catch (error) {
+            msg.textContent = error.message;
             return false;
         }
         msg.textContent = 'Товар добавлен в корзину: ' + requested + ' шт.';
@@ -78,8 +83,14 @@ async function showProduct() {
         msg.textContent = '';
     });
     document.querySelector('.buy-button').addEventListener('click', addItem);
-    document.querySelector('.quick-order').addEventListener('click', event => {
-        if (!addItem()) event.preventDefault();
+    const quickOrder = document.querySelector('.quick-order');
+    let openingOrder = false;
+    quickOrder.addEventListener('click', async event => {
+        event.preventDefault();
+        if (openingOrder) return;
+        openingOrder = true;
+        if (await addItem()) location.assign(quickOrder.href);
+        openingOrder = false;
     });
 }
 

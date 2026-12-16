@@ -40,6 +40,22 @@ class Register(Login):
         return self
 
 
+class ProfileName(Input):
+    name: Name
+
+
+class PasswordChange(Input):
+    current_password: Password
+    new_password: Password
+    new_password_confirmation: Password
+
+    @model_validator(mode="after")
+    def passwords_match(self):
+        if self.new_password != self.new_password_confirmation:
+            raise ValueError("Новый пароль и подтверждение не совпадают.")
+        return self
+
+
 class Item(Input):
     id: Annotated[int, Field(strict=True, ge=1, le=2147483647)]
     qty: Annotated[int, Field(strict=True, ge=1, le=99)]

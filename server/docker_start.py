@@ -38,7 +38,10 @@ def prepare_database(database):
 
 
 def main():
-    database = Path(os.getenv("TESTRO_DB_PATH") or DATA_DIR / "testro.sqlite3")
+    # Проверяем настройки до работы с томом, чтобы ошибка попала в сообщение запуска.
+    from .settings import DATABASE
+
+    database = DATABASE
     if os.getenv("RAILWAY_ENVIRONMENT_ID") and (
         os.getenv("RAILWAY_VOLUME_MOUNT_PATH") != str(DATA_DIR) or database.parent != DATA_DIR
     ):

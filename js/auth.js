@@ -9,6 +9,9 @@ const switchLink = document.querySelector('#auth-switch a');
 switchLink.href += nextQuery;
 authStatus.textContent = action === 'login' && query.has('registered')
     ? 'Аккаунт создан. Войдите с вашими данными.' : '';
+if (action === 'login' && query.has('passwordChanged')) {
+    authStatus.textContent = 'Пароль изменён. Войдите заново с новым паролем.';
+}
 
 authForm.addEventListener('submit', async event => {
     event.preventDefault();

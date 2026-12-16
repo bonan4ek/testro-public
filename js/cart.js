@@ -2,9 +2,10 @@ const cartItems = document.querySelector('#cart-items');
 const cartStatus = document.querySelector('#cart-status');
 let cartProducts = new Map();
 const summaryRows = document.querySelectorAll('.summary-row');
+let displayedCart = [];
 
 function updateTotals() {
-    const cart = getCart();
+    const cart = displayedCart;
     const sum = cart.reduce((total, row) => {
         const product = cartProducts.get(row.id);
         return total + (product?.price || 0) * row.qty;
@@ -24,8 +25,14 @@ function showEmptyCart() {
 }
 
 function renderCart() {
+    try {
+        displayedCart = getCart();
+    } catch (error) {
+        cartStatus.textContent = error.message;
+        return;
+    }
     cartItems.replaceChildren();
-    const cart = getCart();
+    const cart = displayedCart;
     if (!cart.length) showEmptyCart();
     for (const row of cart) {
         const product = cartProducts.get(row.id);
@@ -53,6 +60,30 @@ function renderCart() {
         const quantity = card.querySelector('input');
         const remove = card.querySelector('button');
         remove.setAttribute('aria-label', 'Удалить товар: ' + name);
+        // Абсолютное количество из устаревшего поля не заменяет новое значение.
+        async function editRow(qty) {
+            try {
+                await changeCart(state => {
+                    const current = state.items.find(item => item.id === row.id);
+                    if (!current || current.qty !== row.qty) {
+                        throw new Error('В другой вкладке изменили количество. Проверьте корзину.');
+                    }
+                    if (qty === 0) state.items = state.items.filter(item => item.id !== row.id);
+                    else current.qty = qty;
+                });
+                cartStatus.textContent = qty ? 'Количество обновлено.' : 'Товар удалён: ' + name + '.';
+                if (qty && cart === displayedCart) {
+                    row.qty = qty;
+                    updateTotals();
+                    return;
+                }
+            } catch (error) {
+                quantity.value = row.qty;
+                cartStatus.textContent = error.message;
+            }
+            renderCart();
+        }
+
         quantity.addEventListener('change', () => {
             const newQuantity = Number(quantity.value);
             if (!Number.isInteger(newQuantity) || newQuantity < 1 || newQuantity > 99) {
@@ -60,28 +91,14 @@ function renderCart() {
                 cartStatus.textContent = 'Введите целое количество от 1 до 99.';
                 return;
             }
-            const updatedCart = getCart().map(item => item.id === row.id ? {...item, qty: newQuantity} : item);
-            if (!saveCart(updatedCart)) {
-                quantity.value = row.qty;
-                cartStatus.textContent = 'Не удалось сохранить количество.';
-                return;
-            }
-            row.qty = newQuantity;
-            cartStatus.textContent = 'Количество обновлено.';
-            updateTotals();
+            editRow(newQuantity);
         });
-        remove.addEventListener('click', () => {
-            if (!saveCart(getCart().filter(item => item.id !== row.id))) {
-                cartStatus.textContent = 'Не удалось удалить товар.';
-                return;
-            }
-            const nextCard = card.nextElementSibling || card.previousElementSibling;
-            card.remove();
-            if (!cartItems.childElementCount) showEmptyCart();
-            cartStatus.textContent = 'Товар удалён: ' + name + '.';
-            const nextControl = nextCard?.querySelector('.remove-button') || document.querySelector('.order-cart .back-button');
+        remove.addEventListener('click', async () => {
+            const index = cart.indexOf(row);
+            await editRow(0);
+            const buttons = cartItems.querySelectorAll('.remove-button');
+            const nextControl = buttons[index] || buttons[index - 1] || document.querySelector('.order-cart .back-button');
             nextControl.focus();
-            updateTotals();
         });
         cartItems.append(card);
     }
@@ -103,5 +120,8 @@ const cartReady = loadCartProducts().finally(() => {
     if (cartStatus.textContent === 'Загрузка корзины…') cartStatus.textContent = '';
 });
 window.addEventListener('storage', event => {
-    if (event.key === 'testro-cart' && cartProducts.size) renderCart();
+    if ((event.key === cartKey || event.key === null) && cartProducts.size) renderCart();
+});
+window.addEventListener('pageshow', () => {
+    if (cartProducts.size) renderCart();
 });

@@ -4,7 +4,10 @@ for (const form of document.querySelectorAll('#order-form, #feedback-form')) {
     const status = document.querySelector(isOrder ? '#order-status' : '#feedback-status');
     const fields = [...form.querySelectorAll('input:not([type="radio"]), select, textarea')];
     const accountNote = isOrder ? document.querySelector('#order-account') : null;
-    let pendingOrder;
+    const retryOrder = isOrder ? document.querySelector('#order-retry') : null;
+    let accountId;
+    let autoName = '';
+    let profileRequest = 0;
 
     function showError(field, message) {
         const errorId = field.id + '-error';
@@ -78,6 +81,74 @@ for (const form of document.querySelectorAll('#order-form, #feedback-form')) {
         }
     }
 
+    function setOrderAccount(user) {
+        // При смене аккаунта не оставляем чужие контакты в форме.
+        if (accountId && accountId !== user?.id) {
+            form.reset();
+            autoName = '';
+            retryOrder.hidden = true;
+            fields.forEach(field => showError(field, ''));
+            syncDeliveryFields();
+            status.textContent = '';
+        }
+        accountId = user?.id;
+        form.elements.email.value = user?.email || '';
+        accountNote.hidden = Boolean(user);
+        // Обновляем автоподстановку, сохраняя введённое вручную имя получателя.
+        const firstName = form.elements.firstName;
+        if (user && (!firstName.value.trim() || firstName.value === autoName)) {
+            autoName = user.name;
+            firstName.value = autoName;
+            showError(form.elements.firstName, '');
+        }
+    }
+
+    async function loadOrderProfile(recover = true) {
+        const request = ++profileRequest;
+        try {
+            const user = await api('profile');
+            if (request !== profileRequest) return;
+            setOrderAccount(user);
+            if (recover && !button.disabled && readCartState().pending[user.id]) await processOrder();
+        } catch (error) {
+            if (request !== profileRequest) return;
+            if (error.status === 401) setOrderAccount(null);
+            else {
+                status.textContent = error.message;
+                retryOrder.hidden = false;
+            }
+        }
+    }
+
+    async function processOrder(values, confirmRecovery = false) {
+        const owner = accountId;
+        button.disabled = true;
+        retryOrder.hidden = true;
+        status.textContent = values ? 'Сохранение…' : 'Проверяем заказ…';
+        try {
+            const result = await checkout(owner, values, confirmRecovery);
+            if (owner !== accountId) return;
+            if (!result) {
+                status.textContent = 'Сохранённый заказ не найден. Проверьте данные и подтвердите заказ.';
+            } else if (result.status === 'Отменён') {
+                status.textContent = 'Заказ №' + result.id + ' отменён. Обновление корзины завершено.';
+            } else {
+                status.textContent = 'Заказ №' + result.id + ' оформлен. Сумма: ' + money(result.total) + '.';
+            }
+        } catch (error) {
+            if (owner !== accountId) return;
+            if (error.status === 401) setOrderAccount(null);
+            status.textContent = error.message;
+            retryOrder.hidden = error.status === 401 || error.status === 422;
+        } finally {
+            button.disabled = false;
+            await cartReady;
+            if (cartProducts.size) cartStatus.textContent = '';
+            updateCartBadge();
+            renderCart();
+        }
+    }
+
     for (const eventName of ['input', 'change']) {
         form.addEventListener(eventName, event => {
             const field = event.target;
@@ -96,42 +167,25 @@ for (const form of document.querySelectorAll('#order-form, #feedback-form')) {
             invalid[0].focus();
             return;
         }
-        const cart = isOrder ? getCart() : [];
-        if (isOrder && !cart.length) {
-            status.textContent = 'Добавьте товары в корзину.';
-            return;
+        if (isOrder && !accountId) {
+            // Ниже processOrder сам проверит незавершённый заказ. Не обрабатываем
+            // остаток корзины второй раз в рамках одного нажатия.
+            await loadOrderProfile(false);
+            if (!accountId || button.disabled) return;
         }
         const values = Object.fromEntries(new FormData(form));
         values.agreement = form.elements.agreement.checked;
+        if (isOrder) {
+            await processOrder(values);
+            return;
+        }
         button.disabled = true;
         status.textContent = 'Сохранение…';
         try {
-            if (isOrder) {
-                values.items = cart.map(({id, qty}) => ({id, qty}));
-                // При повторной отправке после сетевой ошибки используем тот же номер запроса.
-                const fingerprint = JSON.stringify(values);
-                if (pendingOrder?.fingerprint !== fingerprint) {
-                    pendingOrder = {fingerprint, id: crypto.randomUUID()};
-                }
-                const result = await api('orders', {...values, request_id: pendingOrder.id});
-                pendingOrder = null;
-                const purchased = new Map(cart.map(row => [row.id, row.qty]));
-                const remaining = getCart().map(row => ({
-                    id: row.id, qty: row.qty - (purchased.get(row.id) || 0)
-                })).filter(row => row.qty > 0);
-                const cleared = saveCart(remaining);
-                await cartReady;
-                if (cleared) renderCart();
-                status.textContent = 'Заказ №' + result.id + ' оформлен. Сумма: ' + money(result.total) + '.';
-                if (!cleared) status.textContent += ' Не удалось обновить корзину в браузере.';
-                accountNote.hidden = true;
-            } else {
-                const result = await api('feedback', values);
-                form.reset();
-                status.textContent = 'Обращение №' + result.id + ' сохранено.';
-            }
+            const result = await api('feedback', values);
+            form.reset();
+            status.textContent = 'Обращение №' + result.id + ' сохранено.';
         } catch (error) {
-            if (isOrder && error.status === 401) accountNote.hidden = false;
             status.textContent = error.message;
         } finally {
             button.disabled = false;
@@ -141,8 +195,23 @@ for (const form of document.querySelectorAll('#order-form, #feedback-form')) {
     // Форма становится доступной только после подключения проверки и отмены отправки.
     if (isOrder) {
         syncDeliveryFields();
-        api('profile').catch(error => {
-            if (error.status === 401) accountNote.hidden = false;
+        retryOrder.addEventListener('click', async () => {
+            if (!accountId) await loadOrderProfile();
+            else if (!button.disabled) await processOrder(null, true);
+        });
+        loadOrderProfile();
+        if ('BroadcastChannel' in window) {
+            const updates = new BroadcastChannel('testro-profile');
+            updates.onmessage = event => {
+                // Отмена в кабинете сама по себе не запускает очистку корзины.
+                if (event.data !== 'orders') loadOrderProfile(false);
+            };
+        }
+        window.addEventListener('pageshow', event => {
+            if (event.persisted) loadOrderProfile();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) loadOrderProfile();
         });
     }
     else document.querySelector('#feedback-unavailable').hidden = true;
