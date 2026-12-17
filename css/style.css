@@ -63,6 +63,29 @@ nav a.active {
     color: #F34D49;
 }
 
+/* Корзина и кабинет остаются рядом при переносе шапки. */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* На широком экране сохраняем прежнее положение меню. */
+@media (min-width: 1001px) {
+    header {
+        display: grid;
+        grid-template-columns: auto 1fr auto 2fr auto;
+    }
+
+    header nav {
+        grid-column: 3;
+    }
+
+    .header-actions {
+        grid-column: 5;
+    }
+}
+
 /* Корзина */
 
 .cart {
